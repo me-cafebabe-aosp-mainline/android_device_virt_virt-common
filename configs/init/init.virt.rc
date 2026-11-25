@@ -56,10 +56,14 @@ on early-boot && property:ro.boot.hwui_renderer=*
 on early-boot && property:ro.vendor.graphics.gpu=vkms
     setprop ro.vendor.graphics ${ro.boot.graphics:-swiftshader}
 
+# Kernel modules
+on early-init
+    exec u:r:modprobe:s0 -- /system/bin/modprobe -d /system/lib/modules zram.ko
+
 # VirtWifi
 on post-fs-data && property:ro.boot.wifi_impl=virt_wifi
     start setup_wifi
 
 # ZRAM
-on zygote-start && property:ro.boot.zram=*
-    setprop persist.sys.zram_enabled ${ro.boot.zram}
+on zygote-start && property:ro.boot.zram=1
+    setprop mmd.zram.enabled true
